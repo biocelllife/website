@@ -66,10 +66,10 @@
         color: var(--primary);
     }
 
-    .in-play-branding strong {
+    .in-play-branding img {
         display: block;
-        font-size: clamp(3rem, 7vw, 5.5rem);
-        line-height: .85;
+        max-height: 72px;
+        width: auto;
     }
 
     .in-play-branding span {
@@ -143,6 +143,7 @@
 
 <body>
 
+<div id="header"></div>
 
 <script>
 fetch('/components/header.html')
@@ -161,11 +162,10 @@ fetch('/components/header.html')
 
                 <div class="offer-branding">
                     <div class="third-party-logo" aria-label="Mr Pickleball Logo">
-                        <img src="/assets/img/promotion/Mr-Pickleball-Logo.png" alt="Mr Pickleball Logo" style="max-height: 100px;">
+                        <img src="/assets/img/promo/Mr-Pickleball-Logo.png" alt="Mr Pickleball Logo" style="max-height: 80px;">
                     </div>
                     <div class="in-play-branding">
-                        <h2>In Play</h2>
-                        <span>Powered by Bio Cell Life</span>
+                        <img src="/assets/img/promo/In-Play_logo.png" alt="In Play" style="max-height: 80px;">
                     </div>
                 </div>
 
@@ -176,13 +176,13 @@ fetch('/components/header.html')
 
                 <div class="form-row">
                     <div class="field">
-                        <label for="first-name">First name</label>
-                        <input type="text" id="first-name" name="firstName" required>
+                        <label for="firstName">First name</label>
+                        <input type="text" name="firstName" placeholder="Required" required>
                     </div>
 
                     <div class="field">
                         <label for="last-name">Last name</label>
-                        <input type="text" id="last-name" name="lastName" required>
+                        <input type="text" id="last-name" name="lastName" placeholder="Required" required>
                     </div>
                 </div>
 
@@ -194,7 +194,7 @@ fetch('/components/header.html')
 
                 <div class="field">
                     <label for="preferred-time">Preferred time/day</label>
-                    <input type="text" id="preferred-time" name="preferredTime" required>
+                    <input type="text" id="preferred-time" name="preferredTime" placeholder="8:00 AM - 5:00 PM / Mon-Fri" required>
                 </div>
 
                 <div class="field">
@@ -210,7 +210,7 @@ fetch('/components/header.html')
 
                 <div class="field">
                     <label for="additional-notes">Additional notes</label>
-                    <textarea id="additional-notes" name="additionalNotes" rows="6"></textarea>
+                    <textarea id="additional-notes" name="additionalNotes" rows="6" placeholder="Tell us more about your situation..."></textarea>
                 </div>
 
                 <button type="submit" class="btn-submit">
@@ -218,7 +218,7 @@ fetch('/components/header.html')
                 </button>
 
                 <div id="successMessage" class="success-message">
-                    Thank you. Your message has been sent successfully.
+                    Thank you. Your message has been sent successfully. Our team will follow up with you to coordinate your appointment.
                 </div>
 
             </form>
@@ -373,6 +373,8 @@ fetch('/components/header.html')
 
 </section>
 
+<!-- Footer -->
+<div id="footer"></div>
 
 <script>
 fetch('/components/footer.html')
