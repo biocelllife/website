@@ -39,12 +39,19 @@
         grid-template-columns: 1fr;
     }
 
+    .offer-branding {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 4px;
+    }
+
     .third-party-logo {
         min-height: 110px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 4px;
         border: 0px dashed rgba(0, 0, 0, .25);
         border-radius: 18px;
         color: #777;
@@ -52,6 +59,36 @@
         letter-spacing: .08em;
         font-size: .85rem;
         font-weight: 700;
+    }
+
+    .in-play-branding {
+        text-align: left;
+        color: var(--primary);
+    }
+
+    .in-play-branding strong {
+        display: block;
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        line-height: .85;
+    }
+
+    .in-play-branding span {
+        display: block;
+        margin-top: 10px;
+        color: var(--dark);
+        font-size: .85rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+        .offer-branding {
+            gap: 16px;
+        }
+
+        .third-party-logo img {
+            max-height: 82px !important;
+        }
     }
 
     .offer-form-heading {
@@ -106,7 +143,6 @@
 
 <body>
 
-<div id="header"></div>
 
 <script>
 fetch('/components/header.html')
@@ -123,8 +159,14 @@ fetch('/components/header.html')
             <form action="https://api.web3forms.com/submit" method="POST" id="form" class="contact-form">
                 <input type="hidden" name="access_key" value="83a5aca2-ec0b-4c4c-9543-e5355e9e35e3">
 
-                <div class="third-party-logo" aria-label="Mr Pickleball Logo">
-                    <img src="/assets/img/promotion/Mr-Pickleball-Logo.png" alt="Mr Pickleball Logo" style="max-height: 100px;">
+                <div class="offer-branding">
+                    <div class="third-party-logo" aria-label="Mr Pickleball Logo">
+                        <img src="/assets/img/promotion/Mr-Pickleball-Logo.png" alt="Mr Pickleball Logo" style="max-height: 100px;">
+                    </div>
+                    <div class="in-play-branding">
+                        <h2>In Play</h2>
+                        <span>Powered by Bio Cell Life</span>
+                    </div>
                 </div>
 
                 <div class="offer-form-heading">
@@ -331,8 +373,6 @@ fetch('/components/header.html')
 
 </section>
 
-<!-- Footer -->
-<div id="footer"></div>
 
 <script>
 fetch('/components/footer.html')
